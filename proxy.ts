@@ -9,6 +9,10 @@ import { clearTokenCookies, setTokenCookies } from "@/lib/utils/session/response
 const PUBLIC_PATHS = ["/login"];
 
 export async function proxy(request: NextRequest): Promise<NextResponse> {
+  if (request.headers.get("next-action")) {
+    return NextResponse.next();
+  }
+
   const { pathname } = request.nextUrl;
   const accessToken = request.cookies.get(ACCESS_TOKEN_COOKIE)?.value;
   const refreshToken = request.cookies.get(REFRESH_TOKEN_COOKIE)?.value;

@@ -86,4 +86,16 @@ describe("proxy: проактивный refresh", () => {
     expect(res.headers.get("location")).toContain("/dashboard");
     expect(requestRefresh).not.toHaveBeenCalled();
   });
+
+  it("пропускает Server Action (next-action) без редиректа, даже без сессии", async () => {
+    const req = new NextRequest("http://localhost/dashboard", {
+      method: "POST",
+      headers: { "next-action": "abc123" },
+    });
+
+    const res = await proxy(req);
+
+    expect(res.headers.get("location")).toBeNull();
+    expect(requestRefresh).not.toHaveBeenCalled();
+  });
 });
